@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Edit News | RWANDA PULSE</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="admin-top"><div class="brand-row"><img class="brand-logo" src="../assets/images/gorilla-logo.jpg" alt="Baby gorilla logo"><div><div class="brand-name">RWANDA PULSE</div><div class="brand-news">NEWS</div></div></div></header>
+<main class="form-panel"><div class="kicker">NEWSROOM</div><h1>Edit Article</h1><form id="editForm">
+<div class="form-row"><label for="title">Headline</label><input id="title" required maxlength="180"></div>
+<div class="form-row"><label for="category">Category</label><select id="category"><option>Rwanda</option><option>Africa</option><option>World</option><option>Politics</option><option>Business</option><option>Sports</option><option>Entertainment</option></select></div>
+<div class="form-row"><label for="language">Language</label><select id="language"><option>English</option><option>Kinyarwanda</option><option>French</option></select></div>
+<div class="form-row"><label for="image">Photograph URL</label><input id="image" type="url"></div>
+<div class="form-row"><label for="content">Article content</label><textarea id="content" required></textarea></div>
+<div class="form-row"><label for="status">Status</label><select id="status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+<div class="form-actions"><button class="btn" type="submit">SAVE CHANGES</button><a class="btn navy" href="manage-news.html">CANCEL</a></div><p id="message" class="status"></p></form></main>
+<script src="../assets/app.js"></script><script>
+const id=localStorage.getItem("rwandaPulseEditId");const all=rpGetArticles();const article=all.find(a=>a.id===id);if(!article){rpShowMessage("message","Article not found. Return to Manage News.");document.getElementById("editForm").querySelector("button").disabled=true;}else{["title","category","language","image","content","status"].forEach(k=>document.getElementById(k).value=article[k]||"");}
+document.getElementById("editForm").addEventListener("submit",e=>{e.preventDefault();const latest=rpGetArticles();const a=latest.find(x=>x.id===id);if(!a)return;a.title=document.getElementById("title").value.trim();a.category=document.getElementById("category").value;a.language=document.getElementById("language").value;a.image=document.getElementById("image").value.trim();a.content=document.getElementById("content").value.trim();a.status=document.getElementById("status").value;rpSaveArticles(latest);location.href="manage-news.html";});
+</script></body></html>

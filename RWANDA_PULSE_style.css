@@ -1,0 +1,23 @@
+/* RWANDA PULSE NEWS website design */
+:root { --navy:#071b35; --red:#c92335; --gold:#f5c542; --paper:#f3f5f8; --ink:#172235; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--paper); line-height:1.55; }
+.site-header { background:var(--navy); color:white; padding:18px 16px; }
+.brand { max-width:1100px; margin:auto; display:flex; align-items:center; gap:14px; }
+.brand img { width:88px; height:88px; object-fit:cover; border:2px solid white; border-radius:10px; background:#243b58; }
+.brand h1 { margin:0; font-size:clamp(19px,5vw,30px); line-height:1.2; }
+.brand p { margin:7px 0 0; color:var(--gold); font-size:13px; }
+.main-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; padding:13px 16px; background:var(--red); }
+.main-nav a { color:white; text-decoration:none; font-size:14px; font-weight:bold; }
+.main-nav a:hover { text-decoration:underline; }
+.page { width:min(100% - 32px,1000px); margin:26px auto 40px; }
+.welcome,.news-card { background:white; border-radius:12px; padding:22px; box-shadow:0 3px 14px #071b3514; }
+.eyebrow,.category { color:var(--red); font-size:11px; font-weight:800; letter-spacing:1px; }
+.welcome h2 { color:var(--navy); font-size:clamp(24px,6vw,34px); line-height:1.2; margin:8px 0; }
+.latest-news { margin-top:28px; }
+.latest-news > h2 { color:var(--navy); border-left:5px solid var(--red); padding-left:12px; }
+.news-card h3 { margin:5px 0; color:var(--navy); }
+.news-card p:last-child { color:#647084; }
+.site-footer { background:var(--navy); color:white; text-align:center; padding:20px 15px; font-size:12px; }
+.site-footer p { margin:4px 0; }
+@media(max-width:420px) { .brand img { width:70px; height:70px; } .brand { gap:10px; } .main-nav { justify-content:flex-start; gap:10px 16px; } .welcome,.news-card { padding:18px; } }

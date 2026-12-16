@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RWANDA PULSE NEWS</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<div class="led-strip" aria-label="Top LED messages"><div class="led-track" id="top-led-message">MERRY CHRISTMAS &amp; HAPPY NEW YEAR! RWANDA PULSE NEWS WISHES YOU JOY, PEACE AND PROSPERITY.</div></div>
+<header class="site-header"><div class="brand-row"><img class="brand-logo" src="assets/images/gorilla-logo.jpg" alt="RWANDA PULSE baby gorilla mark"><div><div class="brand-name">RWANDA PULSE</div><div class="brand-news">NEWS</div></div></div>
+<div class="header-tools"><select id="language-select" aria-label="Language"><option value="en">English</option><option value="rw">Kinyarwanda</option><option value="fr">Français</option></select><input id="search" type="search" placeholder="Search news..." data-i18n-placeholder="search" style="max-width:230px"><a href="admin/dashboard.html" data-i18n="admin">Admin</a></div></header>
+<nav class="main-nav"><a href="index.html" data-i18n="home">Home</a><a href="#rwanda" data-i18n="rwanda">Rwanda</a><a href="#africa" data-i18n="africa">Africa</a><a href="#world" data-i18n="world">World</a><a href="#politics" data-i18n="politics">Politics</a><a href="#business" data-i18n="business">Business</a><a href="#sports" data-i18n="sports">Sports</a><a href="#entertainment" data-i18n="entertainment">Entertainment</a></nav>
+<main class="container"><div class="breaking"><strong data-i18n="breaking">BREAKING</strong><span data-i18n="breakingLine">Welcome to RWANDA PULSE NEWS — Your World. Your News. Your Voice.</span></div>
+<section class="hero"><div class="hero-copy"><div class="kicker" data-i18n="rwanda">RWANDA</div><h1 data-i18n="heroTitle">Stories that matter, from Rwanda to the world</h1><p data-i18n="heroText">Independent-minded updates, useful reporting and voices from our communities.</p><a href="#latest" data-i18n="readLatest">Read latest stories →</a></div></section>
+<h2 class="section-title" data-i18n="explore">Explore News</h2><div class="category-grid">
+<a class="category-card" id="rwanda" href="#latest" data-i18n="rwanda">Rwanda</a><a class="category-card" id="africa" href="#latest" data-i18n="africa">Africa</a><a class="category-card" id="world" href="#latest" data-i18n="world">World</a><a class="category-card" id="politics" href="#latest" data-i18n="politics">Politics</a><a class="category-card" id="business" href="#latest" data-i18n="business">Business</a><a class="category-card" id="sports" href="#latest" data-i18n="sports">Sports</a><a class="category-card" id="entertainment" href="#latest" data-i18n="entertainment">Entertainment</a></div>
+<section class="advert-section" aria-label="Company advertisements">
+<h2 class="section-title" data-i18n="ads">Business Advertisements</h2>
+<div class="advert-grid" id="public-adverts"></div>
+</section>
+<h2 class="section-title" id="latest" data-i18n="latest">Latest News</h2><div class="news-grid" id="latest-news"></div></main>
+<footer class="site-footer" data-i18n="footer">RWANDA PULSE NEWS · Your World. Your News. Your Voice.</footer>
+<div class="led-strip bottom" aria-label="Bottom LED messages"><div class="led-track" id="bottom-led-message">MERRY CHRISTMAS &amp; HAPPY NEW YEAR! RWANDA PULSE NEWS WISHES YOU JOY, PEACE AND PROSPERITY.</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/app.js?v=languagefix1"></script><script>
+document.addEventListener("DOMContentLoaded", async () => {
+  rpInitLanguage();
+  rpDisplayNews("latest-news");
+  rpRenderAds("public-adverts");
+  const ticker = await rpTickerText();
+  const message = ticker || "MERRY CHRISTMAS & HAPPY NEW YEAR! RWANDA PULSE NEWS WISHES YOU JOY, PEACE AND PROSPERITY.";
+  document.getElementById("top-led-message").textContent = message;
+  document.getElementById("bottom-led-message").textContent = message;
+  const search = document.getElementById("search");
+  if (search) search.addEventListener("input", e => rpDisplayNews("latest-news", e.target.value));
+  document.getElementById("language-select")?.addEventListener("change", e => { rpSetLanguage(e.target.value); rpDisplayNews("latest-news", search?.value || ""); rpRenderAds("public-adverts"); });
+});
+</script>
+</body></html>

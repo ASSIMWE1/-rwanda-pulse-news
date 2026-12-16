@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advertisements | RWANDA PULSE</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="admin-top"><div class="brand-row"><img class="brand-logo" src="../assets/images/gorilla-logo.jpg" alt="Baby gorilla logo"><div><div class="brand-name">RWANDA PULSE</div><div class="brand-news">NEWS</div></div></div></header>
+<main class="container">
+<div class="kicker">ADVERTISING DESK</div><h1>Manage Company Advertisements</h1>
+<p>Add a company name, brand or product photo, customer message and optional website. You can remove an advert whenever you choose.</p>
+<div class="notice">Advertisements are saved online and can be shown to all visitors when published.</div>
+<section class="form-panel" style="max-width:none;margin:20px 0">
+<h2>Add an Advertisement</h2>
+<form id="ad-form">
+<div class="form-row"><label for="company">Company / Brand name</label><input id="company" required maxlength="100" placeholder="Company name"></div>
+<div class="form-row"><label for="title">Advert headline / product</label><input id="title" required maxlength="120" placeholder="Product or promotion"></div>
+<div class="form-row"><label for="message">Message to customers</label><textarea id="message" required maxlength="700" placeholder="What should customers know?"></textarea></div>
+<div class="form-row"><label for="photo">Brand or product photograph</label><input id="photo" type="file" accept="image/*"><p class="advert-form-note">Choose a photo from your phone. Use a reasonably small image (ideally under 1 MB) for this demo.</p></div>
+<div class="form-row"><label for="link">Company website (optional)</label><input id="link" type="url" placeholder="https://example.com"></div>
+<div class="form-row"><label for="ticker">LED running message (optional)</label><input id="ticker" maxlength="180" placeholder="Short message for the top and bottom LED strips"></div>
+<div class="form-actions"><button class="btn" type="submit">SAVE ADVERTISEMENT</button><a class="btn navy" href="dashboard.html">BACK TO DASHBOARD</a></div>
+<p id="ad-message" class="status" aria-live="polite"></p>
+</form></section>
+<h2 class="section-title">Saved Advertisements</h2><div id="admin-ad-list"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/app.js"></script>
+<script>
+async function renderAdminAds(){if(!await rpRequireAdmin())return;const target=document.getElementById("admin-ad-list");target.replaceChildren();try{const ads=await rpGetAds();if(!ads.length){const p=document.createElement("div");p.className="empty-state";p.textContent="No company advertisements have been added yet.";target.appendChild(p);return;}ads.forEach(ad=>{const row=document.createElement("section");row.className="article-list-item";if(ad.image_url){const img=document.createElement("img");img.src=ad.image_url;img.alt="";row.appendChild(img);}const copy=document.createElement("div");copy.className="item-copy";const title=document.createElement("h3");title.textContent=ad.company_name+" — "+ad.title;const msg=document.createElement("p");msg.textContent=ad.message;const ticker=document.createElement("p");ticker.textContent=ad.ticker_message?"LED: "+ad.ticker_message:"No LED message";const del=document.createElement("button");del.className="btn danger";del.textContent="DELETE ADVERTISEMENT";del.onclick=async()=>{if(confirm("Delete this advertisement?")){try{await rpDeleteAd(ad.id);renderAdminAds();}catch(e){alert(e.message);}}};copy.append(title,msg,ticker,del);row.appendChild(copy);target.appendChild(row);});}catch(e){target.textContent="Could not load advertisements: "+e.message;}}
+document.getElementById("ad-form").addEventListener("submit",async e=>{e.preventDefault();const button=e.target.querySelector('button[type="submit"]');button.disabled=true;try{const file=document.getElementById("photo").files[0];const image_url=await rpUploadImage(file);await rpSaveAd({company_name:document.getElementById("company").value.trim(),title:document.getElementById("title").value.trim(),message:document.getElementById("message").value.trim(),image_url,website_url:document.getElementById("link").value.trim(),ticker_message:document.getElementById("ticker").value.trim()});rpShowMessage("ad-message","Advertisement saved online.");e.target.reset();renderAdminAds();}catch(err){rpShowMessage("ad-message","Could not save advertisement: "+err.message);}finally{button.disabled=false;}});
+renderAdminAds();
+</script></body></html>

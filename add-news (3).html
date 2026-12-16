@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add News | RWANDA PULSE</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="admin-top"><div class="brand-row"><img class="brand-logo" src="../assets/images/gorilla-logo.jpg" alt="Baby gorilla logo"><div><div class="brand-name">RWANDA PULSE</div><div class="brand-news">NEWS</div></div></div></header>
+<main class="form-panel"><div class="kicker">NEWSROOM</div><h1>Add a News Article</h1><form id="articleForm">
+<div class="form-row"><label for="title">Headline</label><input id="title" required maxlength="180" placeholder="Enter the news headline"></div>
+<div class="form-row"><label for="category">Category</label><select id="category" required><option value="">Choose category</option><option>Rwanda</option><option>Africa</option><option>World</option><option>Politics</option><option>Business</option><option>Sports</option><option>Entertainment</option></select></div>
+<div class="form-row"><label for="language">Article language</label><select id="language"><option>English</option><option>Kinyarwanda</option><option>French</option></select></div>
+<div class="form-row"><label for="image">Photograph (optional)</label><input id="image" type="file" accept="image/*"></div>
+<div class="form-row"><label for="content">Article content</label><textarea id="content" required placeholder="Write your article here..."></textarea></div>
+<div class="form-row"><label for="status">Save as</label><select id="status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+<div class="form-actions"><button class="btn" type="submit">SAVE ARTICLE</button><a class="btn navy" href="dashboard.html">BACK TO DASHBOARD</a></div><p id="message" class="status"></p>
+</form></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/app.js"></script><script>
+document.addEventListener("DOMContentLoaded",async()=>{if(!await rpRequireAdmin())return;});
+document.getElementById("articleForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=e.target.querySelector('button[type="submit"]');button.disabled=true;
+ try{const file=document.getElementById("image").files[0];const image_url=await rpUploadImage(file);
+ await rpSaveArticle({title:document.getElementById("title").value.trim(),category:document.getElementById("category").value,content:document.getElementById("content").value.trim(),image_url,published:document.getElementById("status").value==="published"});
+ rpShowMessage("message","Article saved to the online newspaper database.");e.target.reset();
+ }catch(err){rpShowMessage("message","Could not save article: "+err.message);}finally{button.disabled=false;}
+});
+</script></body></html>

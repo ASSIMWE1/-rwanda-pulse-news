@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Add News | RWANDA PULSE</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="admin-top"><div class="brand-row"><img class="brand-logo" src="../assets/images/gorilla-logo.jpg" alt="Baby gorilla logo"><div><div class="brand-name">RWANDA PULSE</div><div class="brand-news">NEWS</div></div></div></header>
+<main class="form-panel"><div class="kicker">NEWSROOM</div><h1>Add a News Article</h1><form id="articleForm">
+<div class="form-row"><label for="title">Headline</label><input id="title" required maxlength="180" placeholder="Enter the news headline"></div>
+<div class="form-row"><label for="category">Category</label><select id="category" required><option value="">Choose category</option><option>Rwanda</option><option>Africa</option><option>World</option><option>Politics</option><option>Business</option><option>Sports</option><option>Entertainment</option></select></div>
+<div class="form-row"><label for="language">Article language</label><select id="language"><option>English</option><option>Kinyarwanda</option><option>French</option></select></div>
+<div class="form-row"><label for="image">Photograph URL (optional)</label><input id="image" type="url" placeholder="https://..."></div>
+<div class="form-row"><label for="content">Article content</label><textarea id="content" required placeholder="Write your article here..."></textarea></div>
+<div class="form-row"><label for="status">Save as</label><select id="status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+<div class="form-actions"><button class="btn" type="submit">SAVE ARTICLE</button><a class="btn navy" href="dashboard.html">BACK TO DASHBOARD</a></div><p id="message" class="status"></p>
+</form></main><script src="../assets/app.js"></script><script>
+document.getElementById("articleForm").addEventListener("submit",e=>{e.preventDefault();const items=rpGetArticles();items.push({id:Date.now().toString(),title:document.getElementById("title").value.trim(),category:document.getElementById("category").value,language:document.getElementById("language").value,image:document.getElementById("image").value.trim(),content:document.getElementById("content").value.trim(),status:document.getElementById("status").value,date:new Date().toLocaleDateString()});rpSaveArticles(items);rpShowMessage("message","Article saved on this device. Open Manage News to review it.");e.target.reset();});
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login | RWANDA PULSE</title><link rel="stylesheet" href="../assets/style.css"></head><body>
+<header class="admin-top"><div class="brand-row"><img class="brand-logo" src="../assets/images/gorilla-logo.jpg" alt="Baby gorilla logo"><div><div class="brand-name">RWANDA PULSE</div><div class="brand-news">NEWS</div></div></div></header>
+<main class="form-panel"><div class="kicker">SECURE NEWSROOM</div><h1>Administrator Sign In</h1>
+<form id="login-form"><div class="form-row"><label for="email">Email</label><input id="email" type="email" required autocomplete="username" value="assimwesaak@gmail.com"></div>
+<div class="form-row"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+<div class="form-actions"><button class="btn" type="submit">SIGN IN</button><a class="btn navy" href="../index.html">BACK TO NEWS</a></div><p id="login-message" class="status" aria-live="polite"></p></form></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/app.js"></script><script>
+document.getElementById("login-form").addEventListener("submit",async e=>{e.preventDefault();rpShowMessage("login-message","Signing in...");const {data,error}=await rpClient.auth.signInWithPassword({email:document.getElementById("email").value.trim(),password:document.getElementById("password").value});if(error){rpShowMessage("login-message",error.message);return;}if(data.user?.app_metadata?.role!=="admin"){await rpClient.auth.signOut();rpShowMessage("login-message","This account is not approved as an administrator.");return;}location.href="dashboard.html";});
+</script></body></html>

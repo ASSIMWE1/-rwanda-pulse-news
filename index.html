@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RWANDA PULSE NEWS</title><link rel="stylesheet" href="assets/style.css"></head><body>
+<div class="led-strip" aria-label="Top LED messages"><div class="led-track" id="top-led-message">MERRY CHRISTMAS &amp; HAPPY NEW YEAR! RWANDA PULSE NEWS WISHES YOU JOY, PEACE AND PROSPERITY.</div></div>
+<header class="site-header"><div class="brand-row"><img class="brand-logo" src="assets/images/gorilla-logo.jpg" alt="RWANDA PULSE baby gorilla mark"><div><div class="brand-name">RWANDA PULSE</div><div class="brand-news">NEWS</div></div></div>
+<div class="header-tools"><select aria-label="Language"><option>English</option><option>Kinyarwanda</option><option>Français</option></select><input id="search" type="search" placeholder="Search news..." style="max-width:230px"><a href="admin/dashboard.html">Admin</a></div></header>
+<nav class="main-nav"><a href="index.html">Home</a><a href="#rwanda">Rwanda</a><a href="#africa">Africa</a><a href="#world">World</a><a href="#politics">Politics</a><a href="#business">Business</a><a href="#sports">Sports</a><a href="#entertainment">Entertainment</a></nav>
+<main class="container"><div class="breaking"><strong>BREAKING</strong><span>Welcome to RWANDA PULSE NEWS — Your World. Your News. Your Voice.</span></div>
+<section class="hero"><div class="hero-copy"><div class="kicker">RWANDA</div><h1>Stories that matter, from Rwanda to the world</h1><p>Independent-minded updates, useful reporting and voices from our communities.</p><a href="#latest">Read latest stories →</a></div></section>
+<h2 class="section-title">Explore News</h2><div class="category-grid">
+<a class="category-card" id="rwanda" href="#latest">Rwanda</a><a class="category-card" id="africa" href="#latest">Africa</a><a class="category-card" id="world" href="#latest">World</a><a class="category-card" id="politics" href="#latest">Politics</a><a class="category-card" id="business" href="#latest">Business</a><a class="category-card" id="sports" href="#latest">Sports</a><a class="category-card" id="entertainment" href="#latest">Entertainment</a></div>
+<section class="advert-section" aria-label="Company advertisements">
+<h2 class="section-title">Business Advertisements</h2>
+<div class="advert-grid" id="public-adverts"></div>
+</section>
+<h2 class="section-title" id="latest">Latest News</h2><div class="news-grid" id="latest-news"></div></main>
+<footer class="site-footer">RWANDA PULSE NEWS · Your World. Your News. Your Voice.</footer>
+<div class="led-strip bottom" aria-label="Bottom LED messages"><div class="led-track" id="bottom-led-message">MERRY CHRISTMAS &amp; HAPPY NEW YEAR! RWANDA PULSE NEWS WISHES YOU JOY, PEACE AND PROSPERITY.</div></div>
+<script src="assets/app.js"></script><script>document.addEventListener("DOMContentLoaded",()=>{rpDisplayNews("latest-news");rpRenderAds("public-adverts");const ticker=rpTickerText();if(ticker){document.getElementById("top-led-message").textContent=ticker;document.getElementById("bottom-led-message").textContent=ticker;}document.getElementById("search").addEventListener("input",e=>rpDisplayNews("latest-news",e.target.value));});</script>
+</body></html>
